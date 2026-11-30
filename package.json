@@ -1,0 +1,17 @@
+{
+  "name": "rolik-studio",
+  "version": "1.0.0",
+  "description": "Local-first automated Reel/TikTok editing studio: Whisper word timestamps, semantic B-roll matching, live canvas preview, FFmpeg 9:16 export.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch-path=server.js --watch-path=lib server.js",
+    "setup:whisper": "pip3 install faster-whisper",
+    "sfx:earshot": "node scripts/earshot-pack.mjs"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "license": "MIT"
+}

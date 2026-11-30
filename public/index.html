@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rolik Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&family=Cormorant+Garamond:wght@400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400..700&family=DM+Serif+Display&family=Instrument+Serif:ital@0;1&family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@400..800&family=Montserrat:wght@400..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/studio.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231E1E1E'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23F7F5F0' font-family='Georgia' font-style='italic'>r</text></svg>" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark">r</span><span class="brand-name">Rolik <em>Studio</em></span></div>
+    <div class="project-picker">
+      <span class="micro">Project</span>
+      <select id="projectSelect"></select>
+      <span id="saveState" class="save-state">saved</span>
+    </div>
+    <div class="env" id="envBadges"></div>
+  </header>
+
+  <section class="pipeline" id="pipeline" aria-label="How this reel is made">
+    <div class="pipe-card" data-step="1"><div class="pipe-num">01 · Video &amp; face</div><p id="pipe1"></p><div class="pipe-stat" id="pipe1s"></div></div>
+    <div class="pipe-card" data-step="2"><div class="pipe-num">02 · Whisper</div><p id="pipe2"></p><div class="pipe-stat" id="pipe2s"></div></div>
+    <div class="pipe-card" data-step="3"><div class="pipe-num">03 · Events</div><p id="pipe3"></p><div class="pipe-stat" id="pipe3s"></div></div>
+    <div class="pipe-card" data-step="4"><div class="pipe-num">04 · Render</div><p id="pipe4"></p><div class="pipe-stat" id="pipe4s"></div></div>
+  </section>
+
+  <main class="layout">
+    <!-- LEFT: sticky preview -->
+    <section class="left">
+      <div class="left-inner">
+        <div class="topbar">
+          <button class="btn ghost" id="uploadBtn"><span class="plus">+</span> Upload Video &amp; B-Roll</button>
+          <button class="btn primary" id="exportBtn">Export MP4</button>
+        </div>
+
+        <div class="stage-wrap">
+          <div class="stage" id="stage">
+            <canvas id="canvas"></canvas>
+            <button class="speed-pill" id="speedPill">1x</button>
+            <div class="stage-status" id="stageStatus" hidden></div>
+            <div class="demo-chip" id="demoChip" hidden>demo · no video yet</div>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button class="play" id="playBtn" aria-label="Play"><svg viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="scrub" id="scrub">
+            <div class="scrub-track"><div class="scrub-fill" id="scrubFill"></div><div class="scrub-marks" id="scrubMarks"></div></div>
+            <div class="scrub-thumb" id="scrubThumb"></div>
+          </div>
+          <span class="time" id="timeLabel">0:00.0</span>
+        </div>
+
+        <div class="toggles">
+          <label class="check"><input type="checkbox" data-toggle="sfx" checked /><span></span>sound effects</label>
+          <label class="check"><input type="checkbox" data-toggle="music" checked /><span></span>music</label>
+          <label class="check"><input type="checkbox" data-toggle="zoom" checked /><span></span>zoom jumps</label>
+          <label class="check"><input type="checkbox" data-toggle="glow" checked /><span></span>glow above head</label>
+        </div>
+
+        <div class="export-panel" id="exportPanel" hidden>
+          <div class="export-row"><span class="micro" id="exportLabel">Rendering</span><span class="micro" id="exportPct">0%</span></div>
+          <div class="bar"><div id="exportBar"></div></div>
+          <a class="btn primary small" id="downloadLink" hidden>Download MP4</a>
+          <pre class="export-err" id="exportErr" hidden></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: control studio -->
+    <section class="right">
+      <div class="grid-2 top-pair">
+        <div class="module card" id="fontsCard">
+          <div class="mod-head"><h2>Fonts</h2><span class="micro">preview + export</span></div>
+          <div class="micro label">Hook, chapters, big phrases</div>
+          <div class="font-grid" id="hookFonts"></div>
+          <div class="micro label gap">Hook colour</div>
+          <div class="swatches" id="hookColors"></div>
+          <div class="hook-fields">
+            <div class="hook-head">
+              <span class="micro">Hook text</span>
+              <label class="check small"><input type="checkbox" id="hookOn" checked /><span></span>show</label>
+            </div>
+            <input class="text-input" id="hookText" placeholder="nobody's saying it, so I will" />
+            <input class="text-input tag-input" id="hookTag" placeholder="[about editing]" />
+          </div>
+          <div class="micro label gap">Subtitles</div>
+          <div class="font-grid sub" id="subFonts"></div>
+        </div>
+        <div class="module card" id="animCard">
+          <div class="mod-head"><h2>Picture animation</h2></div>
+          <div class="micro label">Picture animation</div>
+          <div class="choice-list" id="animList"></div>
+          <div class="micro label gap">Subtitle position</div>
+          <div class="choice-list" id="subPosList"></div>
+          <div class="micro label gap">Subtitle size</div>
+          <div class="slider-row tight">
+            <span class="micro">A</span>
+            <input type="range" id="subSize" min="0.6" max="1.5" step="0.01" />
+            <span class="val" id="subSizeVal"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="module card">
+          <div class="mod-head"><h2>Sound effects</h2><span class="micro" id="sfxPackNote"></span></div>
+          <div class="seg sfx-mode" id="sfxMode">
+            <button data-mode="smart">A sound per event type</button>
+            <button data-mode="single">One sound for all</button>
+          </div>
+          <div id="sfxTypes" class="sfx-types"></div>
+          <div id="sfxSingle">
+            <div class="micro label">Sound when an event appears</div>
+            <div class="sfx-grid" id="sfxGrid"></div>
+          </div>
+          <div class="slider-row">
+            <span class="micro">SFX volume</span>
+            <input type="range" id="sfxVol" min="0" max="1" step="0.01" />
+            <span class="val" id="sfxVolVal"></span>
+          </div>
+        </div>
+        <div class="module card">
+          <div class="mod-head"><h2>Music</h2></div>
+          <div class="micro label">Track</div>
+          <div class="music-row">
+            <select id="musicSelect"></select>
+            <label class="btn ghost small file-btn">Upload<input type="file" id="musicUpload" accept="audio/*" hidden /></label>
+          </div>
+          <div class="slider-row">
+            <span class="micro">volume</span>
+            <input type="range" id="musicVol" min="0" max="1" step="0.01" />
+            <span class="val" id="musicVolVal"></span>
+          </div>
+          <label class="check"><input type="checkbox" id="duckChk" checked /><span></span>ducks under the voice</label>
+        </div>
+      </div>
+
+      <div class="module">
+        <div class="mod-head"><h2>Pictures in the reel</h2><span class="count" id="picCount"></span></div>
+        <p class="sub">Tap a picture, then pick a replacement from your B-roll folder. Pictures already used in other reels are marked “used”.</p>
+        <div class="pic-grid" id="picGrid"></div>
+      </div>
+
+      <div class="module">
+        <div class="mod-head"><h2>Ending</h2></div>
+        <label class="micro label" for="endingText">Sticker text</label>
+        <input class="text-input" id="endingText" placeholder="be smart, stay sexy" />
+        <p class="sub small">Shown as an editorial sticker during the final 2 seconds.</p>
+      </div>
+
+      <div class="module">
+        <div class="mod-head"><h2>How it works: word » event</h2></div>
+        <div class="micro label">What speaker says (bold = key words, underlined = an event happens on this word)</div>
+        <div class="transcript" id="transcript"></div>
+        <p class="sub small">Click a word to jump there · right-click (or ⌥-click) for bold, events and pictures.</p>
+
+        <div class="micro label log-label">Timeline of events and sounds</div>
+        <div class="log-wrap">
+          <table class="log">
+            <thead><tr><th>Time</th><th>Event</th><th>Sound</th></tr></thead>
+            <tbody id="logBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <footer class="foot micro">Rolik Studio · local-first · everything stays on this Mac</footer>
+    </section>
+  </main>
+
+  <!-- Word context menu -->
+  <div class="ctx" id="ctx" hidden></div>
+
+  <!-- B-roll drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="micro" id="drawerKicker">Event</div>
+        <h3 id="drawerTitle">—</h3>
+      </div>
+      <button class="x" id="drawerClose" aria-label="Close">×</button>
+    </div>
+    <div class="seg type-seg" id="typeSeg"></div>
+    <div class="drawer-current" id="drawerCurrent"></div>
+    <div class="widget-text" id="widgetTextBox" hidden>
+      <label class="micro label" for="evText" id="evTextLabel">Text</label>
+      <textarea class="text-input" id="evText" rows="3"></textarea>
+      <p class="sub small" id="evTextHint"></p>
+    </div>
+    <div class="drawer-controls">
+      <div class="seg" id="zoneSeg">
+        <button data-zone="bottom">bottom</button>
+        <button data-zone="above head">above head</button>
+      </div>
+      <button class="btn ghost small danger" id="deleteEvent">Delete event</button>
+    </div>
+    <div class="lib-section" id="libSection">
+    <div class="drawer-lib-head">
+      <span class="micro">Your B-roll folder</span>
+      <label class="btn ghost small file-btn">+ Add pictures<input type="file" id="brollAdd" accept="image/*" multiple hidden /></label>
+    </div>
+    <div class="lib-grid" id="libGrid"></div>
+    </div>
+  </aside>
+
+  <!-- Upload modal -->
+  <div class="modal" id="uploadModal" hidden>
+    <div class="modal-card">
+      <div class="drawer-head">
+        <div><div class="micro">New reel</div><h3>Upload video &amp; B-roll</h3></div>
+        <button class="x" data-close>×</button>
+      </div>
+      <form id="uploadForm">
+        <label class="drop" id="videoDrop">
+          <input type="file" name="video" accept="video/mp4,video/quicktime,.mov,.mp4,.m4v" hidden />
+          <span class="drop-title">Talking-head video</span>
+          <span class="micro" data-hint>.mp4 or .mov — click or drop</span>
+        </label>
+        <div class="grid-2 tight">
+          <label class="drop small" id="brollDrop">
+            <input type="file" name="broll" accept="image/png,image/jpeg,image/webp" multiple hidden />
+            <span class="drop-title">B-roll pictures</span>
+            <span class="micro" data-hint>select many files</span>
+          </label>
+          <label class="drop small" id="folderDrop">
+            <input type="file" name="brollFolder" webkitdirectory directory multiple hidden />
+            <span class="drop-title">…or a B-roll folder</span>
+            <span class="micro" data-hint>.jpg .png .webp</span>
+          </label>
+        </div>
+        <label class="drop small" id="musicDrop">
+          <input type="file" name="music" accept="audio/*" hidden />
+          <span class="drop-title">Background music <em>(optional)</em></span>
+          <span class="micro" data-hint>.mp3 or .wav</span>
+        </label>
+        <div class="upload-progress" id="uploadProgress" hidden><div class="bar"><div id="uploadBar"></div></div><span class="micro" id="uploadPct"></span></div>
+        <div class="modal-actions">
+          <button type="button" class="btn ghost small" id="inboxBtn" title="Uses the newest video in ./inbox and pictures in ./inbox/broll">Import from inbox</button>
+          <button type="submit" class="btn primary">Transcribe &amp; build reel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <video id="video" playsinline preload="auto" hidden></video>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

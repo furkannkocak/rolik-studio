@@ -1,0 +1,16 @@
+node_modules/
+.env
+.cache/
+exports/
+projects/*
+!projects/.keep
+inbox/*
+!inbox/.keep
+!inbox/broll/
+inbox/broll/*
+!inbox/broll/.keep
+usage-history.json
+
+.tools/
+.claude/settings.local.json
+.DS_Store

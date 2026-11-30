@@ -1,0 +1,95 @@
+{
+  "generator": "earshot",
+  "sounds": [
+    {
+      "id": "es-pop",
+      "label": "Soft pop",
+      "file": "earshot/es-pop.wav",
+      "source": "pop/mouth"
+    },
+    {
+      "id": "es-bubble",
+      "label": "Bubble pop",
+      "file": "earshot/es-bubble.wav",
+      "source": "bubblewrap/pop"
+    },
+    {
+      "id": "es-sticker",
+      "label": "Sticker slap",
+      "file": "earshot/es-sticker.wav",
+      "source": "book/place"
+    },
+    {
+      "id": "es-shutter",
+      "label": "Film shutter",
+      "file": "earshot/es-shutter.wav",
+      "source": "camera/shutter"
+    },
+    {
+      "id": "es-whoosh",
+      "label": "Airy whoosh",
+      "file": "earshot/es-whoosh.wav",
+      "source": "whoosh/airy"
+    },
+    {
+      "id": "es-trackpad",
+      "label": "Trackpad click",
+      "file": "earshot/es-trackpad.wav",
+      "source": "click/trackpad"
+    },
+    {
+      "id": "es-toggle",
+      "label": "Switch click",
+      "file": "earshot/es-toggle.wav",
+      "source": "toggle/up"
+    },
+    {
+      "id": "es-key",
+      "label": "Mechanical key",
+      "file": "earshot/es-key.wav",
+      "source": "keyboard/mechanical"
+    },
+    {
+      "id": "es-dial",
+      "label": "Dial notch",
+      "file": "earshot/es-dial.wav",
+      "source": "dial/click"
+    },
+    {
+      "id": "es-clock",
+      "label": "Clock tick",
+      "file": "earshot/es-clock.wav",
+      "source": "clock/mechanical"
+    },
+    {
+      "id": "es-page",
+      "label": "Page flick",
+      "file": "earshot/es-page.wav",
+      "source": "next/page"
+    },
+    {
+      "id": "es-pen",
+      "label": "Pen click",
+      "file": "earshot/es-pen.wav",
+      "source": "pen/ballpoint"
+    },
+    {
+      "id": "es-clapper",
+      "label": "Clapperboard",
+      "file": "earshot/es-clapper.wav",
+      "source": "clapperboard/clap"
+    },
+    {
+      "id": "es-chime",
+      "label": "Soft chime",
+      "file": "earshot/es-chime.wav",
+      "source": "notify/single"
+    },
+    {
+      "id": "es-glass",
+      "label": "Glass tick",
+      "file": "earshot/es-glass.wav",
+      "source": "tick/glass"
+    }
+  ]
+}
